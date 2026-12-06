@@ -140,6 +140,7 @@
       gap:16px;max-width:1240px;margin:0 auto;
     }
     .store{
+      display:flex;flex-direction:column;text-align:center;
       background:var(--surface);
       border:1px solid var(--rule);
       padding:48px 36px 44px;
@@ -165,7 +166,7 @@
       color:rgba(235,230,217,.65);
       font-size:.78rem;padding:4px 12px;border-radius:1px;
     }
-    .store-desc{font-size:.9rem;color:var(--mute);line-height:1.95}
+    .store-desc{font-size:.9rem;color:var(--mute);line-height:1.95;margin-top:auto}
 
     /* GALLERY */
     .gallery-grid{
@@ -234,7 +235,8 @@
     .contact-wrap{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
     .c-tel{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;color:var(--accent);text-decoration:none;direction:ltr;margin:20px 0 10px;transition:color .22s}
     .c-tel:hover{color:var(--accent2)}
-    .c-mail{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-size:.93rem;margin-bottom:30px;transition:color .22s;word-break:break-all}
+    .c-mail{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-size:.93rem;margin-bottom:30px;transition:color .22s}
+    .c-mail span{min-width:0;overflow-wrap:anywhere;word-break:break-all}
     .c-mail:hover{color:var(--accent)}
     .cbr{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
     .cbr:last-child{border:none}
@@ -447,7 +449,7 @@
       <a href="tel:0733678888" class="c-tel">073.367.8888</a>
       <a href="mailto:office@chasidim-center.co.il" class="c-mail">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        office@chasidim-center.co.il
+        <span id="brk-email">office@chasidim-center.co.il</span>
       </a>
       <div>
         <div class="cbr"><span class="cbr-city">ירושלים</span><span class="cbr-addr">יחזקאל 24</span></div>
@@ -459,10 +461,10 @@
         <input type="hidden" name="_language" value="he"/>
         <input type="hidden" name="_subject" id="form-subject" value="פנייה חדשה מהאתר – חסידים סנטר"/>
         <h3 class="form-h">שלחו הודעה</h3>
-        <div class="fg"><label>שם מלא</label><input type="text" name="שם מלא" placeholder="הכנס שם" required/></div>
-        <div class="fg"><label>טלפון</label><input type="tel" name="טלפון" placeholder="05X-XXXXXXX" dir="ltr"/></div>
-        <div class="fg"><label>מייל</label><input type="email" name="email" placeholder="your@email.com" dir="ltr"/></div>
-        <div class="fg"><label>הודעה</label><textarea name="הודעה" placeholder="במה נוכל לעזור?"></textarea></div>
+        <div class="fg"><label>שם מלא</label><input type="text" name="שם מלא" placeholder="הכנס שם" required maxlength="100"/></div>
+        <div class="fg"><label>טלפון</label><input type="tel" name="טלפון" placeholder="05X-XXXXXXX" dir="ltr" maxlength="20"/></div>
+        <div class="fg"><label>מייל</label><input type="email" name="email" placeholder="your@email.com" dir="ltr" maxlength="254"/></div>
+        <div class="fg"><label>הודעה</label><textarea name="הודעה" placeholder="במה נוכל לעזור?" maxlength="1000"></textarea></div>
         <button type="submit" class="form-btn" id="form-btn">שליחת הודעה</button>
         <div id="form-success">✓ &nbsp;תודה! ניצור איתך קשר בהקדם.</div>
         <div id="form-error">שגיאה בשליחה — נסה שוב או התקשר ישירות.</div>
@@ -555,6 +557,68 @@
       img.src = name;
     });
   })();
+</script>
+
+<!-- ⚙ break-ui dev toggle — remove before production -->
+<div id="brk-bar"></div>
+<script>
+(function(){
+  var DEMO = {
+    desc1: 'מלבושי כבוד מן המניין. חליפות מהוקצעות, בעקיטשעס בכל הסוגים והדגמים, מעילים מובחרים — לכל עונה ולכל אירוע.',
+    desc2: 'כל פריטי הלבוש וההלבשה האישית — חולצות, כיפות, ציציות, גרביים, מוצרי חורף ותשמישי קדושה. הכל במקום אחד.',
+    pills2: ['חולצות','כיפות','ציציות','גרביים','הלבשה אישית','מוצרי חורף','תשמישי קדושה'],
+    email: 'office@chasidim-center.co.il',
+    formName:'', formPhone:'', formMsg:''
+  };
+  var WORST = {
+    desc1: 'מלבושי כבוד מן המניין וביותר. חליפות מהוקצעות ביד אמן מן החומרים המשובחים שמיובאים מאיטליה ומצרפת. בעקיטשעס בכל הסוגים והדגמים שרק תוכלו לדמיין — קלאסיים, מודרניים, חצי-ביטנה ומלאי-ביטנה. מעילים מובחרים לכל עונה ולכל אירוע שתחשבו עליו: חתונות, שבת, חגים, ימי חול. שירות אישי וסבלני ממומחים עם שלושים שנות ניסיון מצטברות.',
+    desc2: 'כל פריטי הלבוש וההלבשה האישית — ח.',
+    pills2: ['חולצות','כיפות','ציציות','גרביים','הלבשה תחתונה','מוצרי חורף','תשמישי קדושה','כובעים','חגורות','עניבות','ברדסים','כפפות','צעיפים','פיג׳מות','בגדי שינה'],
+    email: 'menahem.mendel.goldschmidt-schneerson@yeshiva-tomchei-tmimim-lubavitch-worldwide.org.il',
+    formName:'אברהם-יצחק מנחם-מענדל שניאורסאהן-גאלדשמידט',
+    formPhone:'+972-050-123-4567',
+    formMsg:'שלום רב, אני פונה אליכם בנוגע לרכישה של מספר פריטים עבור חתונה שמתקיימת בעוד חודשיים. נצרך לי חליפה מלאת ביטנה בדגם מסוים שראיתי בחנות שלכם לפני כמה חודשים, וכמו כן מספר בעקיטשעס לחברי חתן. בנוסף אני מתעניין בנעלי שבת לכמה מהמשתתפים בחתונה, ואשמח לדעת אם יש לכם אפשרות להזמין מראש ולוודא שהמידות יהיו זמינות. אם תוכלו לחזור אלי כמה שיותר מהר אשמח מאוד. תודה רבה על שירותכם המצוין.'
+  };
+
+  var stores = document.querySelectorAll('.store');
+
+  function apply(d) {
+    var p = new URLSearchParams(location.search);
+    p.set('data', d === WORST ? 'worst' : 'demo');
+    history.replaceState(null, '', location.pathname + '?' + p);
+    if (stores[0]) stores[0].querySelector('.store-desc').textContent = d.desc1;
+    if (stores[1]) {
+      stores[1].querySelector('.store-desc').textContent = d.desc2;
+      var box = stores[1].querySelector('.store-pills');
+      box.innerHTML = d.pills2.map(function(t){ return '<span class="pill">'+t+'</span>'; }).join('');
+    }
+    var em = document.getElementById('brk-email');
+    if (em) em.textContent = d.email;
+    var fn = document.querySelector('[name="שם מלא"]');
+    var fp = document.querySelector('[name="טלפון"]');
+    var fm = document.querySelector('[name="הודעה"]');
+    if (fn) fn.value = d.formName;
+    if (fp) fp.value = d.formPhone;
+    if (fm) fm.value = d.formMsg;
+    document.querySelectorAll('#brk-bar button').forEach(function(b){
+      var active = b.dataset.s === (d === WORST ? 'worst' : 'demo');
+      b.style.background = active ? 'rgba(255,255,255,.12)' : 'transparent';
+      b.style.color = active ? '#fff' : '#555';
+    });
+  }
+
+  var bar = document.getElementById('brk-bar');
+  bar.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;'
+    +'background:rgba(10,10,20,.96);border:1px solid #2a2a3a;border-radius:20px;'
+    +'padding:5px 6px 5px 12px;display:flex;align-items:center;gap:4px;'
+    +'font-family:system-ui,sans-serif;font-size:11px;color:#444;white-space:nowrap;';
+  bar.innerHTML = '<span style="color:#3a3a5a;padding-left:2px">⚙ break-ui</span>'
+    +'<button data-s="demo" style="border:none;border-radius:14px;padding:4px 14px;cursor:pointer;font-size:11px;" onclick="window._brk(\'demo\')">Demo</button>'
+    +'<button data-s="worst" style="border:none;border-radius:14px;padding:4px 14px;cursor:pointer;font-size:11px;" onclick="window._brk(\'worst\')">גרוע</button>';
+
+  window._brk = function(s){ apply(s === 'worst' ? WORST : DEMO); };
+  apply(new URLSearchParams(location.search).get('data') === 'worst' ? WORST : DEMO);
+})();
 </script>
 </body>
 </html>
